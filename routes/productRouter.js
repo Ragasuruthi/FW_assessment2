@@ -4,7 +4,7 @@ import {
   deleteNotes,
   editNotes,
   getAllNotes,
-} from "../controller/notes.controller.js";
+} from "../controller/productController.js";
 
 const app = Router();
 

@@ -1,4 +1,4 @@
-import Notes from "../model/notes.model.js";
+import Notes from "../model/productModel.js";
 
 export const getAllNotes = async (req, res) => {
   try {
@@ -11,11 +11,11 @@ export const getAllNotes = async (req, res) => {
 
 export const createNotes = async (req, res) => {
   try {
-    const { notesTitle, description, username, userDep, subject } = req.body;
+    const { producttitle,description,price} = req.body;
 
-    await Notes.create({ notesTitle, description, username, userDep, subject });
+    await Notes.create({ producttitle,description,price });
 
-    console.log(notesTitle, description, username, userDep, subject);
+    console.log(producttitle,description,price);
 
     return res.json({ messsage: "Done" });
   } catch (error) {
@@ -25,14 +25,12 @@ export const createNotes = async (req, res) => {
 
 export const editNotes = async (req, res) => {
   try {
-    const { notesTitle, description, username, userDep, subject } = req.body;
+    const { producttitle,description,price } = req.body;
     const { id } = req.params;
     const editNotes = await Notes.findById(id);
-    editNotes.notesTitle = notesTitle;
+    editNotes.producttitle = producttitle;
     editNotes.description = description;
-    editNotes.username = username;
-    editNotes.userDep = userDep;
-    editNotes.subject = subject;
+    editNotes.price = price;
 
     await editNotes.save();
     return res.json({ message: "Notes edited successfully" });

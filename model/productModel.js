@@ -1,7 +1,7 @@
 import { Schema, model } from "mongoose";
 
 const notesSchema = new Schema({
-  notesTitle: {
+  producttitle: {
     type: String,
     required: true,
   },
@@ -9,18 +9,8 @@ const notesSchema = new Schema({
     type: String,
     required: true,
   },
-  username: {
-    type: String,
-    required: true,
-  },
-
-  userDep: {
-    type: String,
-    required: true,
-    enum: ["CSE", "AIDS", "CSBS", "ECE"],
-  },
-  subject: {
-    type: String,
+  price: {
+    type: Number,
     required: true,
   },
 });

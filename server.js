@@ -2,7 +2,7 @@
 import express from "express";
 import connectToDb from "./config/connectToDb.js";
 import mongoose from "mongoose";
-import notesRouter from "./routes/notes.routes.js";
+import notesRouter from "./routes/productRouter.js";
 const app = express();
 const port = 3000;
 
